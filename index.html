@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống sinh viên</title>
+  <link rel="stylesheet" href="stylecss.css" />
+</head>
+<body>
+  <div id="appShell" class="page-shell hidden">
+    <header class="topbar">
+      <div>
+        <h1>Trang chủ sinh viên</h1>
+      </div>
+      <div id="profileBox" class="profile-box hidden">
+        <span id="profileName">Sinh viên</span>
+        <button id="logoutBtn" class="ghost-btn">Đăng xuất</button>
+      </div>
+    </header>
+
+    <main class="app-layout">
+      <aside class="sidebar card">
+        <h2>Menu</h2>
+        <button class="tab-btn active" data-view="dashboard">Trang chủ</button>
+        <button class="tab-btn" data-view="grades">Quản lý điểm</button>
+        <button class="tab-btn" data-view="registration">Đăng ký lớp học</button>
+      </aside>
+
+      <div class="content-area">
+        <section id="loginForm" class="card login-card">
+          <h2>Đăng nhập (using sv01:123456 for demo)</h2>
+          <form>
+            <label for="studentId">Tên đăng nhập</label>
+            <input id="studentId" type="text" placeholder="username" required />
+
+            <label for="password">Mật khẩu</label>
+            <input id="password" type="password" placeholder="password" required />
+
+            <button type="submit" class="primary-btn">Đăng nhập</button>
+            <p id="loginMessage" class="message"></p>
+          </form>
+        </section>
+
+        <section id="dashboard" class="view-panel hidden">
+          <section class="card summary-grid">
+            <article>
+              <h3>Lớp đã đăng ký</h3>
+              <p id="summaryCount" class="summary-value">0</p>
+            </article>
+            <article>
+              <h3>Tổng số Tín chỉ đạt được</h3>
+              <p id="summaryCredits" class="summary-value">0</p>
+            </article>
+            <article>
+              <h3>GPA tích lũy</h3>
+              <p id="summaryAvg" class="summary-value">0.0</p>
+            </article>
+          </section>
+
+          <section class="card">
+            <div class="section-title-row">
+              <h2>Quản lý lớp đã đăng ký</h2>
+              <span class="pill">Danh sách các môn đã đăng ký</span>
+            </div>
+            <ul id="registeredList" class="list"></ul>
+          </section>
+        </section>
+
+        <section id="gradesView" class="view-panel hidden">
+          <section class="card">
+            <div class="section-title-row">
+              <h2>Quản lý điểm từng môn</h2>
+              <span class="pill">Kết quả học tập</span>
+            </div>
+            <div id="gradesList" class="grades-list"></div>
+          </section>
+        </section>
+
+        <section id="registrationView" class="view-panel hidden">
+          <section class="card">
+            <div class="section-title-row">
+              <h2>Danh sách lớp có thể đăng ký</h2>
+              <span class="pill">Mở đăng ký</span>
+            </div>
+            <div id="registrationCoursesList" class="course-grid"></div>
+          </section>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./functions/script.js"></script>
+</body>
+</html>
